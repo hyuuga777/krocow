@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Kroco Kar: Barras de Proteína Vegetal</title>
+  <meta name="description" content="Cinco sabores marcantes de barra de proteína vegetal prensada a frio. 12g de proteína vegetal, aveia de verdade, castanhas e frutas. Monte seu pack de 3 e economize R$ 7,50." />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Kroco Kar: Barras de Proteína Vegetal" />
+  <meta property="og:description" content="Cinco sabores marcantes de barra de proteína vegetal. Prensada, não assada. Explore os sabores em 3D, garanta barras avulsas ou monte seu pack de 3." />
+  <meta name="theme-color" content="#ab9ac4" />
+  <link rel="icon" type="image/png" href="/media/logo.png" />
+</head>
+<body class="locked">
+
+<canvas id="gl" aria-hidden="true"></canvas>
+
+<!-- intro -->
+<div id="intro">
+  <div class="loading-screen" role="progressbar" aria-label="Carregando o site" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+    <span class="loading-percent" id="loadingPercent">0%</span>
+    <span class="loading-track" aria-hidden="true"><i id="loadingProgress"></i></span>
+  </div>
+</div>
+
+<!-- nav -->
+<header class="nav pre" id="nav">
+  <a class="brand" href="#flavors" aria-label="Kroco Kar início">
+    <img src="/media/logo.png" alt="Kroco Kar" class="brand-logo" />
+  </a>
+  <nav class="pill" id="pill" aria-label="Seções">
+    <span class="hl" id="hl"></span>
+    <a href="#flavors" data-s="flavors" class="on">Home</a>
+    <a href="#inside" data-s="inside">O que fazemos?</a>
+    <a href="#about" data-s="shop">Sobre Nós</a>
+    <a href="#range" data-s="range">Unidades</a>
+    <a href="#range">Contato</a>
+  </nav>
+  <div class="acts">
+    <button
+      class="chip ic"
+      id="cartBtn"
+      type="button"
+      aria-label="Abrir carrinho de compras"
+      aria-expanded="false"
+      aria-controls="cartDrawer"
+    >
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M3 10h18l-1.8 9.2a2 2 0 0 1-2 1.8H6.8a2 2 0 0 1-2-1.8z" />
+        <path d="m8 10 3-6M16 10l-3-6M9 14v3M12 14v3M15 14v3" />
+      </svg>
+      <span class="badge" id="badge">0</span>
+    </button>
+    <a class="cta" href="#range">Atendimento</a>
+  </div>
+</header>
+
+<main>
+  <!-- 1 · hero carousel -->
+  <section class="hero" id="flavors" aria-label="Sabores" tabindex="-1">
+    <div class="reveal" id="reveal"></div>
+    <div class="rings" id="rings"></div>
+    <div class="bits" id="bits"></div>
+    <div class="arc" id="arc"></div>
+    <button class="play" id="play" type="button" aria-label="Próximo sabor">
+      <svg viewBox="0 0 16 16" aria-hidden="true">
+        <path d="M2.5 8h10.5M8.6 3.4 13.2 8l-4.6 4.6" fill="none" stroke="#1c1a1f" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" />
+      </svg>
+    </button>
+    <h1 class="title disp" id="title" aria-live="polite"></h1>
+    <div class="count disp" id="count" aria-hidden="true"></div>
+    <button class="auto" id="auto" type="button" aria-pressed="true" aria-label="Reprodução automática de sabores">
+      <i>
+        <svg class="pa" viewBox="0 0 10 10" aria-hidden="true"><rect x="1.5" y="1" width="2.4" height="8" rx=".6" /><rect x="6.1" y="1" width="2.4" height="8" rx=".6" /></svg>
+        <svg class="pl" viewBox="0 0 10 10" aria-hidden="true"><path d="M2.4 1v8L9 5z" /></svg>
+      </i>Automático
+    </button>
+  </section>
+
+  <!-- 2 · inside (pinned scroll). The 3D bar is drawn by the WebGL layer into #inBar's box. -->
+  <section class="inside" id="inside" aria-label="O que tem por dentro">
+    <div class="pin">
+      <div class="in-dark" id="inDark"></div>
+      <div class="in-frame" id="inFrame">
+        <div class="in-num disp" id="inNum" aria-hidden="true"></div>
+        <div class="in-bar" id="inBar"></div>
+      </div>
+    </div>
+  </section>
+  <div class="in-front" id="inFront">
+    <div class="in-frame" id="inFrame2">
+      <h2 class="in-head disp" id="inHead"></h2>
+      <div class="in-icons" id="inIcons">
+        <button type="button" aria-label="Etapa 1: comida de verdade">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19c0-8 5-13 14-14 0 9-5 14-13 14z" /><path d="M5 19 14 10" /></svg>
+        </button>
+        <button type="button" aria-label="Etapa 2: prensada">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="6.5" rx="2.6" ry="3.6" /><ellipse cx="8" cy="12" rx="2.6" ry="3.6" transform="rotate(-20 8 12)" /><ellipse cx="16" cy="12" rx="2.6" ry="3.6" transform="rotate(20 16 12)" /><ellipse cx="12" cy="17" rx="2.6" ry="3.6" /></svg>
+        </button>
+        <button type="button" aria-label="Etapa 3: embalada">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7.5-4.6-7.5-10A4.3 4.3 0 0 1 12 7.4 4.3 4.3 0 0 1 19.5 10c0 5.4-7.5 10-7.5 10z" /></svg>
+        </button>
+        <button type="button" aria-label="Etapa 4: seu sabor">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2.5 5.5 13.5H12l-1 8 7.5-11H12z" /></svg>
+        </button>
+      </div>
+      <p class="in-cap mono" id="inCap"></p>
+    </div>
+    <div class="storm" id="storm"></div>
+  </div>
+
+  <!-- 3 · about and grab a bag -->
+  <section class="grab" id="shop" aria-label="Loja">
+    <section class="about-block" id="about" aria-labelledby="aboutTitle">
+      <div class="about-copy">
+        <h2 class="about-title disp" id="aboutTitle">Sobre Nós</h2>
+        <p>Há 47 anos em Santana e no Itaim, a Krocokar é referência em customização automotiva premium em São Paulo.</p>
+        <p>Especialistas em envelopamento, PPF, películas antivandalismo, som, multimídia e estética automotiva.</p>
+        <p>Unimos tecnologia, materiais de alta performance e acabamento impecável em cada projeto.</p>
+        <p>Revendedores autorizados 3M, Pioneer e Thule.</p>
+        <p>Seu carro entra e sai pronto, com visual renovado e proteção completa.</p>
+      </div>
+      <div class="about-video">
+        <iframe
+          src="https://www.youtube-nocookie.com/embed/-jAmodkzx1M"
+          title="Vídeo sobre a Krocokar"
+          loading="lazy"
+          referrerpolicy="strict-origin-when-cross-origin"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+          allowfullscreen
+        ></iframe>
+      </div>
+    </section>
+    <div class="shop-products" id="shopProducts">
+      <h2 class="disp rv"><span class="ln2"><span>Garanta</span></span><span class="ln2"><span>a sua</span></span></h2>
+      <p class="cap mono fade">Cinco sabores marcantes.<br>Os mesmos ingredientes de verdade.<br>Escolha o seu favorito (ou prove todos).</p>
+      <div class="cards" id="cards"></div>
+    </div>
+  </section>
+
+  <!-- 4 · build your 3 pack -->
+  <section class="build" id="range" aria-label="Monte seu pack de 3">
+    <h2 class="disp rv"><span class="ln2"><span>Monte seu</span></span><span class="ln2"><span>pack de <span class="box">3</span> e</span></span><span class="ln2"><span>economize R$ 7,50</span></span></h2>
+    <div class="glow" id="glow"></div>
+    <div class="thumbs" id="thumbs"></div>
+    <button class="buy" id="buy" type="button"><span id="buyLabel">Adicionar ao carrinho</span><span class="pr" id="buyPrice">R$ 37,20</span></button>
+  </section>
+</main>
+
+<!-- local demo cart drawer -->
+<div class="cart-backdrop" id="cartBackdrop" aria-hidden="true"></div>
+<aside
+  class="cart-drawer"
+  id="cartDrawer"
+  role="dialog"
+  aria-modal="true"
+  aria-labelledby="cartTitle"
+  aria-hidden="true"
+  tabindex="-1"
+>
+  <div class="cart-head">
+    <div>
+      <h2 class="disp" id="cartTitle">Sua sacola</h2>
+      <p class="cart-sub mono" id="cartMeta">0 itens · 0 barras</p>
+    </div>
+    <button class="cart-close" id="cartClose" type="button" aria-label="Fechar carrinho de compras">
+      <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3l10 10M13 3 3 13" stroke="currentColor" stroke-width="2" stroke-linecap="round" /></svg>
+    </button>
+  </div>
+
+  <div class="cart-banner mono" role="note">
+    Carrinho de demonstração local · Salvo neste navegador · Nenhum pagamento ou pedido real é processado
+  </div>
+
+  <div class="cart-body" id="cartBody"></div>
+
+  <div class="cart-foot" id="cartFoot"></div>
+</aside>
+
+<script type="module" src="/src/main.ts"></script>
+</body>
+</html>
